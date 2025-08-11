@@ -28,6 +28,11 @@ export function createServer() {
 
   app.get("/api/demo", handleDemo);
 
+  // Auth routes
+  const { signup, login } = require("./routes/auth");
+  app.post("/api/auth/signup", signup);
+  app.post("/api/auth/login", login);
+
   // Projects API routes
   app.get("/api/projects", getProjects);
   app.get("/api/projects/:id", getProjectById);

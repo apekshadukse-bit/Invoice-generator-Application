@@ -1,11 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Plus, Eye, Download, Palette, Upload, Edit, Pen } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Plus, Eye, Download, Palette, Upload, Pen } from 'lucide-react';
 import { useProjects } from '../contexts/ProjectContext';
 import { downloadProjectInvoice } from '../utils/templateDownload';
 import { useTemplate } from '../contexts/TemplateContext';
 import { useState } from 'react';
+import ProfileMenu from '../components/ui/ProfileMenu';
 import TemplateSelectorModal from '../components/templates/TemplateSelectorModal';
 import ExcelUploadModal from '../components/excel/ExcelUploadModal';
 import EditProjectModal from '../components/projects/EditProjectModal';
@@ -87,6 +88,7 @@ export default function Index() {
                   Add New Project
                 </Button>
               </Link>
+              <ProfileMenu />
             </div>
           </div>
         </div>
@@ -103,11 +105,7 @@ export default function Index() {
                     {project.name}
                   </CardTitle>
                   <div className="flex items-center gap-2">
-                    <span
-                      className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(
-                        project.status
-                      )}`}
-                    >
+                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(project.status)}`}>
                       {project.status.charAt(0).toUpperCase() + project.status.slice(1)}
                     </span>
                     <button
@@ -120,7 +118,6 @@ export default function Index() {
                     </button>
                   </div>
                 </div>
-
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">

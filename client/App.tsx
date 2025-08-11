@@ -12,6 +12,7 @@ import Index from "./pages/Index";
 import Preview from "./pages/Preview";
 import AddProject from "./pages/AddProject";
 import NotFound from "./pages/NotFound";
+import AuthPage from "./pages/AuthPage";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/preview/:id" element={<Preview />} />
               <Route path="/add-project" element={<AddProject />} />
+              <Route path="/auth" element={<AuthPage />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
